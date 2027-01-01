@@ -1,22 +1,41 @@
 # AutoValuate ML
 
-A machine-learning project repository whose current model code is embedded in the Markdown file `Code.md`. The repository also contains `READMA.md` and a short `README.md`.
+A supervised-learning exercise for estimating used-car selling prices with Linear Regression and Lasso Regression.
 
-## Current state
-The implementation is not yet packaged as an executable Python project: the code is stored in Markdown, and no dataset, dependency file, notebook or automated tests are tracked.
+## Implemented workflow
+- Loads a local used-car CSV dataset.
+- Encodes fuel type, seller type and transmission.
+- Separates features and selling-price target.
+- Uses a reproducible train/test split.
+- Fits Linear Regression and Lasso Regression.
+- Reports train and test R-squared and plots actual versus predicted values.
 
-## How to inspect
-Open `Code.md` to review the model source. Before execution, extract the code into a Python file, identify the expected input columns and install the libraries imported by that source.
+## Setup
 
-## Reproducibility
-A reproducible training or inference command cannot be specified until the dataset schema and the full model dependencies are supplied. No accuracy, R-squared or other performance figure is claimed here.
+Python 3.10+ is recommended.
 
-## Recommended next engineering steps
-1. Move verified code into a Python module or notebook.
-2. Add a documented dataset schema and a safe sample dataset.
-3. Add a pinned dependency file.
-4. Add train/evaluate scripts and metrics generated from a reproducible split.
-5. Add tests for preprocessing and prediction input validation.
+```bash
+git clone https://github.com/krishsinghal3131/AutoValuate-ML.git
+cd AutoValuate-ML
+python -m venv .venv
+python -m pip install -r requirements.txt
+```
+
+Place the permitted dataset file `car data.csv` in the project root, then run:
+
+```bash
+python train.py
+```
+
+## Repository structure
+
+```text
+train.py          Training and evaluation script
+requirements.txt  Python dependencies
+```
+
+## Validation and limitations
+GitHub Actions checks Python syntax only. The dataset is not included, so model training and reported metrics cannot be reproduced from this repository alone. No performance score is claimed here. Before reporting metrics, document the dataset source, usage permission, feature schema, split strategy and baseline comparison.
 
 ## License
 No license file is currently present.
